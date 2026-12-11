@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VaultAI | Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dashboard-body">
+    <div class="dashboard-container">
+        
+        <nav class="navbar">
+            <div class="logo">
+                <i class="ph ph-shield-check"></i>
+                <h2>VaultAI</h2>
+            </div>
+            <div class="nav-actions">
+                <div class="search-box">
+                    <i class="ph ph-magnifying-glass"></i>
+                    <input type="text" id="search-input" placeholder="Search vault...">
+                </div>
+                <button id="logout-btn" class="btn-logout">Logout</button>
+            </div>
+        </nav>
+
+        <div class="dashboard-header glass-card">
+            <div>
+                <h1>Your Secure Vault</h1>
+                <p class="subtitle">AES-256 Encrypted & Protected</p>
+                <div class="stats-badge">
+                    <i class="ph ph-lock-key"></i> <span id="vault-count">0</span> Credentials Stored
+                </div>
+            </div>
+            <button id="open-modal-btn" class="btn-primary add-btn">
+                <i class="ph ph-plus"></i> Add Credential
+            </button>
+        </div>
+
+        <div id="vault-grid" class="vault-grid"></div>
+    </div>
+
+    <div id="add-modal" class="modal-overlay hidden">
+        <div class="glass-card modal-content">
+            <div class="modal-header">
+                <h3>Add to Vault</h3>
+                <i class="ph ph-x" id="close-modal-btn"></i>
+            </div>
+            <form id="add-credential-form">
+                <div class="input-group">
+                    <i class="ph ph-globe"></i>
+                    <input type="text" id="cred-website" placeholder="Website (e.g., netflix.com)" required>
+                </div>
+                <div class="input-group">
+                    <i class="ph ph-user"></i>
+                    <input type="text" id="cred-username" placeholder="Username or Email" required>
+                </div>
+                <div class="input-group">
+                    <i class="ph ph-lock-key"></i>
+                    <input type="password" id="cred-password" placeholder="Password" required>
+                </div>
+                <button type="submit" class="btn-primary" id="save-cred-btn">Secure & Save</button>
+            </form>
+            <div id="modal-msg" class="message hidden"></div>
+        </div>
+    </div>
+    <div id="verify-modal" class="modal-overlay hidden">
+        <div class="glass-card modal-content">
+            <div class="modal-header">
+                <h3>Security Verification</h3>
+                <i class="ph ph-x" id="close-verify-btn"></i>
+            </div>
+            <p class="subtitle" style="margin-bottom: 20px;">Enter your Master Password to decrypt this item.</p>
+            
+            <form id="verify-form">
+                <div class="input-group">
+                    <i class="ph ph-lock-key"></i>
+                    <input type="password" id="verify-password" placeholder="Master Password" required>
+                </div>
+                <button type="submit" class="btn-primary" id="verify-btn">Verify & Unlock</button>
+            </form>
+            <div id="verify-msg" class="message hidden"></div>
+        </div>
+    </div>
+    <div id="toast" class="toast hidden">
+        <i class="ph ph-check-circle"></i> Password Copied!
+    </div>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>

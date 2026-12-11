@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VaultAI | Secure Login</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="glass-card">
+            <div class="logo">
+                <i class="ph ph-shield-check"></i>
+                <h2 id="form-title">VaultAI</h2>
+            </div>
+            <p class="subtitle" id="form-subtitle">Create your secure vault.</p>
+
+            <form id="signup-form">
+                <div class="input-group">
+                    <i class="ph ph-envelope-simple"></i>
+                    <input type="email" id="signup-email" placeholder="College Email" required>
+                </div>
+                <div class="input-group">
+                    <i class="ph ph-lock-key"></i>
+                    <input type="password" id="signup-password" placeholder="Master Password" required>
+                </div>
+                <button type="submit" class="btn-primary" id="signup-btn">Initialize Vault</button>
+            </form>
+
+            <form id="login-form" class="hidden">
+                <div class="input-group">
+                    <i class="ph ph-envelope-simple"></i>
+                    <input type="email" id="login-email" placeholder="College Email" required>
+                </div>
+                <div class="input-group">
+                    <i class="ph ph-lock-key"></i>
+                    <input type="password" id="login-password" placeholder="Master Password" required>
+                </div>
+                <button type="submit" class="btn-primary" id="login-btn">Access Vault</button>
+            </form>
+
+            <div id="message-box" class="message hidden"></div>
+            <p class="toggle-text" id="toggle-form-btn">Already have an account? Log In</p>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
